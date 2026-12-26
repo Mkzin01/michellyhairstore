@@ -1,47 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useSyncExternalStore } from "react";
-import { ordenar, TIPOS, type Ordem, type ProdutoLoja } from "@/lib/produtos";
+import { useMemo } from "react";
+import { useFiltros } from "@/lib/filtros";
+import { ordenar, TIPOS, type ProdutoLoja } from "@/lib/produtos";
 import { corresponde } from "@/lib/texto";
 import { BotaoAdicionar } from "./botao-adicionar";
 import { Estrelas } from "./estrelas";
 import { Etiquetas, Preco } from "./etiquetas";
 import { Foto } from "./foto";
 
-const MUDOU = "mh-filtros";
-const subscrever = (f: () => void) => {
-  window.addEventListener("popstate", f);
-  window.addEventListener(MUDOU, f);
-  return () => {
-    window.removeEventListener("popstate", f);
-    window.removeEventListener(MUDOU, f);
-  };
-};
-
-/** Os filtros vivem no endereço: voltar atrás de um produto mantém-nos. */
-function useFiltros() {
-  const texto = useSyncExternalStore(subscrever, () => window.location.search, () => "");
-  const p = new URLSearchParams(texto);
-  const mudar = (chave: string, valor: string) => {
-    const novo = new URLSearchParams(window.location.search);
-    if (valor) novo.set(chave, valor); else novo.delete(chave);
-    const s = novo.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${s ? `?${s}` : ""}`);
-    window.dispatchEvent(new Event(MUDOU));
-  };
-  const limpar = () => {
-    window.history.replaceState(null, "", window.location.pathname);
-    window.dispatchEvent(new Event(MUDOU));
-  };
-  const ordem = p.get("ordem");
-  return {
-    pesquisa: p.get("q") ?? "",
-    tipo: p.get("tipo") ?? "",
-    ordem: (ordem === "preco-asc" || ordem === "preco-desc" ? ordem : "destaque") as Ordem,
-    mudar, limpar,
-  };
+/** Botão pequeno por cima de um select invisível com letra de 16px: com letra
+ *  mais pequena, o iPhone fazia zoom ao tocar. */
+function Filtro({ rotulo, valor, opcoes, mudar }: {
+  rotulo: string; valor: string; opcoes: readonly (readonly [string, string])[]; mudar: (v: string) => void;
+}) {
+  return (
+    <span className="relative inline-flex h-9 items-center gap-1.5 rounded-full border border-cinza/50 px-3.5 text-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-tinta">
+      <span aria-hidden>{opcoes.find(([v]) => v === valor)?.[1] ?? valor}</span>
+      <svg viewBox="0 0 12 8" className="w-2.5" fill="none" stroke="currentColor" strokeWidth="1.6"
+        strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false"><path d="M1 1.5l5 5 5-5" /></svg>
+      <select className="absolute inset-x-0 -inset-y-1 appearance-none text-base opacity-0" value={valor}
+        aria-label={rotulo} onChange={(e) => mudar(e.target.value)}>
+        {opcoes.map(([v, nome]) => <option key={v} value={v}>{nome}</option>)}
+      </select>
+    </span>
+  );
 }
+
+const ORDENS = [["destaque", "Em destaque"], ["preco-asc", "Preço mais baixo"], ["preco-desc", "Preço mais alto"]] as const;
 
 export function Catalogo({ produtos }: { produtos: ProdutoLoja[] }) {
   const { pesquisa, tipo, ordem, mudar, limpar } = useFiltros();
@@ -62,25 +49,15 @@ export function Catalogo({ produtos }: { produtos: ProdutoLoja[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_12rem_13rem]" role="search">
-        <input type="search" className="campo col-span-2 sm:col-span-1" value={pesquisa}
-          onChange={(e) => mudar("q", e.target.value)} placeholder="Procurar produto"
-          aria-label="Procurar produto" autoComplete="off" enterKeyHint="search" />
-        <select className="campo" value={tipo} onChange={(e) => mudar("tipo", e.target.value)}
-          aria-label="Filtrar por tipo">
-          <option value="">Todos os tipos</option>
-          {tipos.map((t) => <option key={t}>{t}</option>)}
-        </select>
-        <select className="campo" value={ordem} aria-label="Ordenar"
-          onChange={(e) => mudar("ordem", e.target.value === "destaque" ? "" : e.target.value)}>
-          <option value="destaque">Em destaque</option>
-          <option value="preco-asc">Preço mais baixo</option>
-          <option value="preco-desc">Preço mais alto</option>
-        </select>
+      <div className="flex flex-wrap items-center gap-2">
+        <Filtro rotulo="Filtrar por tipo" valor={tipo} mudar={(v) => mudar("tipo", v)}
+          opcoes={[["", "Todos os tipos"], ...tipos.map((t) => [t, t] as const)]} />
+        <Filtro rotulo="Ordenar" valor={ordem} opcoes={ORDENS}
+          mudar={(v) => mudar("ordem", v === "destaque" ? "" : v)} />
+        <p className="ml-auto text-sm text-cinza" role="status">
+          {visiveis.length} {visiveis.length === 1 ? "produto" : "produtos"}
+        </p>
       </div>
-      <p className="mt-3 text-sm text-cinza" role="status">
-        {visiveis.length} {visiveis.length === 1 ? "produto" : "produtos"}
-      </p>
 
       {visiveis.length === 0 ? (
         <div className="mt-3 border-y border-linha py-14 text-center">
@@ -88,7 +65,7 @@ export function Catalogo({ produtos }: { produtos: ProdutoLoja[] }) {
           <button type="button" className="botao-claro mt-4" onClick={limpar}>Limpar filtros</button>
         </div>
       ) : (
-        <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
           {visiveis.map((p, i) => (
             <li key={p.id} className="flex flex-col">
               <Link href={`/produto/${p.slug}`} className="group flex flex-1 flex-col">

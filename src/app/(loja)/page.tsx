@@ -37,7 +37,7 @@ export default async function Inicio() {
           </div>
         </div>
       </section>
-      <section className="contentor pt-7" aria-label="Produtos"><Catalogo produtos={produtos} /></section>
+      <section id="produtos" className="contentor scroll-mt-29 pt-6 sm:scroll-mt-31" aria-label="Produtos"><Catalogo produtos={produtos} /></section>
       <section className="mt-16 -mb-20 bg-areia" aria-label="Como funciona">
         <ol className="contentor grid gap-8 py-12 sm:grid-cols-3 sm:py-16">
           {PASSOS.map(([titulo, texto]) => (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BarraSaco, LigacaoSaco } from "@/componentes/ligacao-saco";
 import { Marca } from "@/componentes/marca";
+import { Pesquisa } from "@/componentes/pesquisa";
 import { linkMapa, linkWhatsApp, salao } from "@/lib/salao";
 
 const LIGACAO = "inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-papel";
@@ -12,8 +13,11 @@ export default function LayoutLoja({ children }: { children: React.ReactNode }) 
         Saltar para o conteúdo
       </a>
       <header className="sticky top-0 z-20 border-b border-linha bg-papel">
-        <div className="contentor flex h-16 items-center justify-between">
-          <Link href="/" aria-label={`${salao.loja}, página inicial`}><Marca /></Link>
+        <div className="contentor flex flex-wrap items-center">
+          <Link href="/" className="mr-auto flex h-14 items-center sm:h-16" aria-label={`${salao.loja}, página inicial`}>
+            <Marca className="h-8 w-auto sm:h-11" />
+          </Link>
+          <Pesquisa />
           <LigacaoSaco />
         </div>
       </header>
