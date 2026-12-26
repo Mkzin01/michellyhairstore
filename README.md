@@ -36,8 +36,8 @@ Workers com o adaptador OpenNext.
 1. No painel, em **Storage & databases**, cria:
    - um espaço **KV**, por exemplo `loja-cache`;
    - uma base de dados **D1** chamada `loja-cache`.
-2. Copia o id de cada um para `wrangler.jsonc`, no lugar de `PREENCHER_ID_DO_KV`
-   e `PREENCHER_ID_DO_D1`. Não são segredos.
+2. Os ids em `wrangler.jsonc` são os da conta do salão. Noutra conta, troca-os
+   pelos novos. Não são segredos.
 3. Em **Workers & Pages**, cria um Worker a partir deste repositório, com o nome
    `michelly-hair-loja` (tem de ser igual ao de `wrangler.jsonc`):
    - branch de produção: `main`;
