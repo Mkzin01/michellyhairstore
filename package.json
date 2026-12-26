@@ -7,8 +7,11 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node -e \"fs.rmSync('.next/cache/fetch-cache',{recursive:true,force:true})\" && next build",
     "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare deploy",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run"
@@ -22,6 +25,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
@@ -30,6 +34,7 @@
     "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

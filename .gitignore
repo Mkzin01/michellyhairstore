@@ -2,6 +2,8 @@ node_modules/
 .next/
 out/
 .netlify/
+.open-next/
+.wrangler/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
@@ -11,4 +13,5 @@ next-env.d.ts
 # Segredos: nunca no Git
 .env
 .env.*
+.dev.vars*
 !.env.example

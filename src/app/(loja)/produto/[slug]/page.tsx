@@ -10,7 +10,7 @@ import { linkWhatsApp, salao } from "@/lib/salao";
 import { siteUrl } from "@/lib/site";
 import { obterProdutoLoja } from "@/lib/supabase/publico";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 export const generateStaticParams = () => [];
 
 type Props = { params: Promise<{ slug: string }> };

@@ -15,7 +15,7 @@ export async function clienteServidor() {
         try {
           for (const { name, value, options } of novos) loja.set(name, value, options);
         } catch {
-          // Numa página não se podem escrever cookies: o proxy.ts renova a sessão.
+          // Numa página não se podem escrever cookies: o middleware.ts renova a sessão.
         }
       },
     },

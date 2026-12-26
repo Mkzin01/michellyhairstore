@@ -3,7 +3,8 @@
 Loja de produtos Truss com levantamento no salão. A cliente envia o pedido por
 WhatsApp e a Michelly gere produtos, stock e pedidos em `/gestao`.
 
-Next.js (App Router), TypeScript, Tailwind CSS e Supabase, alojada no Netlify.
+Next.js (App Router), TypeScript, Tailwind CSS e Supabase, alojada na Cloudflare
+Workers com o adaptador OpenNext.
 
 ## Publicar pela primeira vez
 
@@ -30,13 +31,27 @@ Next.js (App Router), TypeScript, Tailwind CSS e Supabase, alojada no Netlify.
 
    Para retirar o acesso, apaga essa linha de `admins`.
 
-### 2. Netlify
+### 2. Cloudflare
 
-1. **Add new project > Import an existing project** e escolhe este repositório.
-   Os comandos já estão em `netlify.toml`.
-2. Cria as variáveis de `.env.example`. A chave `secret`/`service_role` não é
-   usada: não a coloques no Netlify.
-3. Publica. Cada alteração no branch de produção volta a publicar sozinha.
+1. No painel, em **Storage & databases**, cria:
+   - um espaço **KV**, por exemplo `loja-cache`;
+   - uma base de dados **D1** chamada `loja-cache`.
+2. Copia o id de cada um para `wrangler.jsonc`, no lugar de `PREENCHER_ID_DO_KV`
+   e `PREENCHER_ID_DO_D1`. Não são segredos.
+3. Em **Workers & Pages**, cria um Worker a partir deste repositório, com o nome
+   `michelly-hair-loja` (tem de ser igual ao de `wrangler.jsonc`):
+   - branch de produção: `main`;
+   - comando de compilação: `npm run cf:build`;
+   - comando de publicação: `npm run cf:deploy`.
+4. Em **Build variables and secrets**, cria as três variáveis de `.env.example`.
+   `NEXT_PUBLIC_SITE_URL` é obrigatória: é o endereço público da loja. A chave
+   `secret`/`service_role` não é usada: não a coloques aqui.
+5. Publica. Cada alteração no `main` volta a publicar sozinha.
+
+O plano gratuito limita o processamento a 10 ms por visita. Se aparecer o erro
+1102 (sobretudo na gestão), é preciso o plano pago dos Workers.
+
+Também funciona no Netlify, com o `netlify.toml` incluído.
 
 ### 3. Antes de divulgar
 
@@ -63,6 +78,7 @@ mostra. Os emails locais aparecem em http://127.0.0.1:54324.
 | `npm run lint` / `npm run typecheck` | Verifica o código |
 | `npm test` | Testes. Os da base de dados pedem as variáveis `TESTE_SUPABASE_*` (ver `tests/base-de-dados.test.ts`) |
 | `npm run build` | Compila. Precisa de acesso ao Supabase |
+| `npm run cf:build` e `npm run cf:preview` | Compila e corre a loja no simulador da Cloudflare |
 
 Alterações à base de dados são sempre um ficheiro novo em `supabase/migrations`.
 
@@ -76,4 +92,6 @@ Alterações à base de dados são sempre um ficheiro novo em `supabase/migratio
   dados. Limites: 30 produtos por pedido, 10 unidades de cada, 8 pedidos por 10
   minutos da mesma origem e 100 por hora no total.
 - **Preços:** `numeric` na base de dados e cêntimos inteiros no código.
+- **Atualização da loja:** é imediata quando a mudança é feita na gestão. Se mexeres
+  diretamente no Supabase, pode demorar até uma hora.
 - **Acesso:** verificado na página ou ação e outra vez pelo RLS, a partir da tabela `admins`.
