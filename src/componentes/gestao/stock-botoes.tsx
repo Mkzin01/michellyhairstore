@@ -58,7 +58,7 @@ export function StockBotoes({ id, nome, stock, preciso = false }: {
   const botao = "grid size-12 place-items-center text-2xl leading-none hover:bg-nevoa disabled:text-cinza/40";
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="flex items-center border border-tinta">
+      <div className="flex items-center overflow-hidden rounded-full border border-tinta">
         <button type="button" className={botao} disabled={valor === 0 || ocupado} onClick={() => void mudar(-1)} aria-label={`Tirar um: ${nome}`}>−</button>
         <output className="w-11 text-center text-lg font-semibold tabular-nums" aria-label={`Stock de ${nome}`}>{valor}</output>
         <button type="button" className={botao} disabled={ocupado} onClick={() => void mudar(1)} aria-label={`Juntar um: ${nome}`}>+</button>

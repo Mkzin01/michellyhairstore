@@ -14,7 +14,7 @@ export function LigacaoSaco() {
     <Link href="/saco" className="-mr-2 flex min-h-12 items-center gap-2 px-2 text-sm font-medium"
       aria-label={`Saco, ${n} ${n === 1 ? "produto" : "produtos"}`}>
       Saco
-      <span className={`grid h-6 min-w-6 place-items-center px-1 text-xs tabular-nums ${n ? "bg-tinta text-papel" : "bg-nevoa text-cinza"}`}>
+      <span className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs tabular-nums ${n ? "bg-tinta text-papel" : "bg-nevoa text-cinza"}`}>
         {n}
       </span>
     </Link>
@@ -28,7 +28,7 @@ export function BarraSaco() {
   if (!itens.length || caminho === "/saco") return null;
   const n = contar(itens);
   return (
-    <div className="sticky bottom-0 z-20 border-t border-linha bg-papel px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+    <div className="sticky bottom-0 z-20 rounded-t-3xl border-t border-linha bg-papel px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
       <Link href="/saco" className="botao w-full justify-between">
         <span>Ver saco ({n})</span>
         <span className="tabular-nums">{formatarPreco(totalDe(itens))}</span>

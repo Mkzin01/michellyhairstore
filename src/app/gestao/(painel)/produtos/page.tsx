@@ -51,7 +51,7 @@ export default async function Produtos({ searchParams }: PageProps<"/gestao/prod
           return (
             <li key={p.id} className="border-b border-linha py-4 sm:flex sm:items-center sm:gap-4">
               <Link href={`/gestao/produtos/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-                <span className="relative size-16 shrink-0 overflow-hidden bg-nevoa [&>span]:text-xl">
+                <span className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-nevoa [&>span]:text-xl">
                   <Foto src={urlFoto(supabaseUrl, p.foto)} alt="" sizes="64px" />
                 </span>
                 <span className="min-w-0">

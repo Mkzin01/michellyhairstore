@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { lerPreco, paraNumeric } from "../precos";
-import { TIPOS } from "../produtos";
+import { NOTAS, TIPOS } from "../produtos";
 import { exigirAdmin } from "./acesso";
 import { explicar, type Resultado } from "./resultado";
 import { eEstado, ESTADOS } from "./tipos";
@@ -48,8 +48,12 @@ export async function guardarProduto(f: FormData): Promise<Resultado> {
   const minimo = inteiro("minimo");
   if (minimo === null) return erro("O stock mínimo tem de ser um número, por exemplo 2.");
 
+  const nota = texto("avaliacao");
+  const avaliacao = nota ? Number(nota) : null;
+  if (avaliacao !== null && !NOTAS.includes(avaliacao)) return erro("Escolhe uma avaliação entre 1 e 5 estrelas.");
+
   const dados = {
-    nome, tipo, minimo, ativo,
+    nome, tipo, minimo, ativo, avaliacao,
     linha: texto("linha"), volume: texto("volume"),
     preco: preco === null ? null : paraNumeric(preco),
     preco_promo: promo === null ? null : paraNumeric(promo),

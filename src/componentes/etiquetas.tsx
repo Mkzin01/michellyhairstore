@@ -2,7 +2,7 @@ import { formatarPreco } from "@/lib/precos";
 import type { ProdutoLoja } from "@/lib/produtos";
 
 export function Etiquetas({ produto: p }: { produto: ProdutoLoja }) {
-  const base = "px-2 py-1 text-xs font-medium leading-none";
+  const base = "rounded-full px-2.5 py-1.5 text-xs font-medium leading-none";
   if (p.stock === 0) return <span className={`${base} bg-papel text-cinza ring-1 ring-linha`}>Esgotado</span>;
   return (
     <>

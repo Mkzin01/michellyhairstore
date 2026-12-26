@@ -6,7 +6,8 @@ import { useEffect, useState, useTransition } from "react";
 import { apagarProduto, guardarProduto } from "@/lib/gestao/acoes";
 import { reduzirFoto } from "@/lib/gestao/reduzir-foto";
 import { paraCentimos, paraTexto } from "@/lib/precos";
-import { nomeCompleto, TIPOS, type LinhaProduto } from "@/lib/produtos";
+import { nomeCompleto, NOTAS, TIPOS, type LinhaProduto } from "@/lib/produtos";
+import { Estrelas } from "../estrelas";
 import { avisar, avisarResultado } from "./avisos";
 import { BotaoConfirmar } from "./confirmar";
 import { StockBotoes } from "./stock-botoes";
@@ -31,6 +32,7 @@ export function FormularioProduto({ produto: p, foto }: { produto?: LinhaProduto
   const [novaFoto, setNovaFoto] = useState<{ blob: Blob; url: string } | null>(null);
   const [tirarFoto, setTirarFoto] = useState(false);
   const [erroFoto, setErroFoto] = useState("");
+  const [nota, setNota] = useState(p?.avaliacao ?? null);
   const [aPreparar, setAPreparar] = useState(false);
 
   useEffect(() => () => { if (novaFoto) URL.revokeObjectURL(novaFoto.url); }, [novaFoto]);
@@ -78,7 +80,7 @@ export function FormularioProduto({ produto: p, foto }: { produto?: LinhaProduto
       <Link href="/gestao/produtos" className="inline-flex min-h-12 items-center text-sm text-cinza underline-offset-4 hover:underline">← Produtos</Link>
       <h1 className="text-2xl font-semibold">{p ? nomeCompleto(p) : "Novo produto"}</h1>
       {p && (
-        <section className="mt-5 border border-linha p-4">
+        <section className="mt-5 rounded-3xl border border-linha p-5">
           <h2 className="mb-3 font-medium">Stock <span className="font-normal text-cinza">(guarda logo)</span></h2>
           <StockBotoes key={p.stock} id={p.id} nome={nomeCompleto(p)} stock={p.stock} preciso />
         </section>
@@ -88,7 +90,7 @@ export function FormularioProduto({ produto: p, foto }: { produto?: LinhaProduto
         <fieldset>
           <legend className="mb-1.5 font-medium">Foto</legend>
           <div className="flex gap-4">
-            <div className="grid size-32 shrink-0 place-items-center overflow-hidden bg-nevoa text-center text-sm text-cinza">
+            <div className="grid size-32 shrink-0 place-items-center overflow-hidden rounded-3xl bg-nevoa text-center text-sm text-cinza">
               {aPreparar ? "A preparar…" : mostrada
                 // eslint-disable-next-line @next/next/no-img-element -- pré-visualização local
                 ? <img src={mostrada} alt="Foto do produto" className="size-full object-cover" />
@@ -127,6 +129,16 @@ export function FormularioProduto({ produto: p, foto }: { produto?: LinhaProduto
           {!p && <Campo rotulo="Stock"><input name="stock" className="campo" inputMode="numeric" defaultValue="0" maxLength={5} autoComplete="off" /></Campo>}
           <Campo rotulo="Stock mínimo"><input name="minimo" className="campo" inputMode="numeric" defaultValue={p?.minimo ?? 2} maxLength={5} autoComplete="off" /></Campo>
         </div>
+        <Campo rotulo="Avaliação das clientes" ajuda="Usa o que as clientes te dizem. Sem avaliação, a loja não mostra estrelas.">
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <select name="avaliacao" className="campo max-w-52" value={nota ?? ""}
+              onChange={(e) => setNota(e.target.value ? Number(e.target.value) : null)}>
+              <option value="">Sem avaliação</option>
+              {NOTAS.map((n) => <option key={n} value={n}>{n.toLocaleString("pt-PT")} {n === 1 ? "estrela" : "estrelas"}</option>)}
+            </select>
+            <Estrelas nota={nota} grande />
+          </span>
+        </Campo>
         <Campo rotulo="Descrição"><textarea name="descricao" className="campo" rows={4} defaultValue={p?.descricao} maxLength={4000} /></Campo>
         <Campo rotulo="Indicado para"><textarea name="indicado" className="campo" rows={2} defaultValue={p?.indicado} maxLength={2000} /></Campo>
         <Campo rotulo="Modo de uso"><textarea name="modo_uso" className="campo" rows={4} defaultValue={p?.modo_uso} maxLength={4000} /></Campo>
@@ -138,7 +150,7 @@ export function FormularioProduto({ produto: p, foto }: { produto?: LinhaProduto
             </label>
           ))}
         </div>
-        <p role="alert" className="border-l-4 border-erro bg-nevoa p-3 empty:hidden">{erro}</p>
+        <p role="alert" className="nota-erro empty:hidden">{erro}</p>
         <button className="botao min-h-14 w-full text-base" disabled={aGuardar || aPreparar}>
           {aGuardar ? "A guardar…" : p ? "Guardar alterações" : "Criar produto"}
         </button>

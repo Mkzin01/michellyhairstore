@@ -33,7 +33,7 @@ export function Avisos() {
     <div role="status" aria-live="polite"
       className="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 px-4 sm:bottom-6">
       {aviso && (
-        <div className={`pointer-events-auto mx-auto flex max-w-lg items-center gap-3 py-1 pr-1 pl-4 text-sm text-papel ${aviso.erro ? "bg-erro" : "bg-tinta"}`}>
+        <div className={`pointer-events-auto mx-auto flex max-w-lg items-center gap-3 rounded-full py-1 pr-1 pl-4 text-sm text-papel ${aviso.erro ? "bg-erro" : "bg-tinta"}`}>
           <p className="flex-1 py-2">{aviso.texto}</p>
           <button type="button" className="min-h-11 px-3 font-medium underline underline-offset-4" onClick={() => setAviso(null)}>Fechar</button>
         </div>
