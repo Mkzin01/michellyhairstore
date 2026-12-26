@@ -1,10 +1,8 @@
-import { salao } from "@/lib/salao";
-
 const VANTAGENS = [
   // Saco de compras
-  [`Levantamento na ${salao.localidade}`, "M5 8h14l1 13H4L5 8zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"],
-  // Carteira
-  ["Só pagas quando levantas", "M4 7.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18V6A1.5 1.5 0 0 1 5 4.5h12v3M16.5 13.5h.01"],
+  ["Levantamento imediato", "M5 8h14l1 13H4L5 8zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"],
+  // Balão de conversa
+  ["Aconselhamento por WhatsApp", "M12 4a8 8 0 0 1 0 16 8.3 8.3 0 0 1-3.8-.9L4 20l1-3.9A8 8 0 0 1 12 4zM8.5 10.5h7M8.5 13.5h4.5"],
   // Escudo com visto
   ["Marca profissional de salão", "M12 3l7.5 2.8v5.7c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V5.8L12 3zM8.8 11.8l2.3 2.3 4.2-4.4"],
 ] as const;
