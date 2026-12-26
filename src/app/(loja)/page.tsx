@@ -27,7 +27,7 @@ export default async function Inicio() {
             className="mx-auto block w-full max-w-[120rem] sm:h-80 sm:object-cover sm:object-left md:h-96 lg:h-auto lg:max-h-160 lg:object-center" />
         </picture>
         <div className="absolute inset-0 sm:flex sm:items-center">
-          <div className="contentor pt-5 sm:pt-0">
+          <div className="contentor pt-5 sm:pt-0 sm:pb-12 lg:pb-0">
             <h1 className="font-titulo text-[clamp(1.375rem,7.2vw,1.875rem)] leading-tight sm:max-w-80 lg:max-w-sm lg:text-4xl">
               Produtos Truss do salão, para levares para casa
             </h1>
