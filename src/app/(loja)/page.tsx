@@ -1,5 +1,6 @@
 import { Catalogo } from "@/componentes/catalogo";
-import { IlustracaoProdutos } from "@/componentes/ilustracao-produtos";
+import imagemPc from "@/imagens/inicio-pc.webp";
+import imagemTelemovel from "@/imagens/inicio-telemovel.webp";
 import { salao } from "@/lib/salao";
 import { listarProdutosLoja } from "@/lib/supabase/publico";
 
@@ -17,17 +18,23 @@ export default async function Inicio() {
   const produtos = await listarProdutosLoja();
   return (
     <>
-      <section className="border-b-8 border-rosa bg-tinta text-papel">
-        <div className="contentor pt-8 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:pt-14">
-          <div className="lg:pb-14">
-            <h1 className="max-w-lg font-titulo text-3xl leading-tight sm:text-5xl sm:leading-tight">
+      <section className="relative bg-[#0b0809] text-papel">
+        {/* O texto vai por cima da imagem: ao alto no telemóvel, à esquerda no resto. */}
+        <picture>
+          <source media="(min-width: 40rem)" srcSet={imagemPc.src} width={imagemPc.width} height={imagemPc.height} />
+          <img src={imagemTelemovel.src} width={imagemTelemovel.width} height={imagemTelemovel.height}
+            alt="Produtos Truss para o cabelo" fetchPriority="high"
+            className="mx-auto block w-full max-w-[120rem] sm:h-80 sm:object-cover sm:object-left md:h-96 lg:h-auto lg:max-h-160 lg:object-center" />
+        </picture>
+        <div className="absolute inset-0 sm:flex sm:items-center">
+          <div className="contentor pt-5 sm:pt-0">
+            <h1 className="font-titulo text-[clamp(1.375rem,7.2vw,1.875rem)] leading-tight sm:max-w-80 lg:max-w-sm lg:text-4xl">
               Produtos Truss do salão, para levares para casa
             </h1>
-            <p className="mt-4 max-w-md text-lg leading-snug text-papel/80">
+            <p className="mt-2 max-w-[68vw] text-[clamp(0.875rem,4vw,1rem)] leading-snug text-papel/85 sm:mt-3 sm:max-w-72 lg:max-w-sm lg:text-lg">
               Escolhe os produtos, envia o pedido por WhatsApp e levanta na {salao.localidade}.
             </p>
           </div>
-          <IlustracaoProdutos className="mt-7 w-full max-w-lg shrink-0 lg:mt-0" />
         </div>
       </section>
       <section className="contentor pt-7" aria-label="Produtos"><Catalogo produtos={produtos} /></section>
