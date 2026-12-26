@@ -9,7 +9,7 @@ export const salao = {
   /** Rua e número, para o levantamento. */
   morada: "Largo Fernanda Alves 4A",
   horario: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/michellyhair.pt/",
   /** Identificação legal do vendedor. */
   nomeFiscal: "",
   nif: "",
