@@ -11,9 +11,14 @@ const contar = (itens: { quantidade: number }[]) => itens.reduce((n, i) => n + i
 export function LigacaoSaco() {
   const n = contar(useSaco());
   return (
-    <Link href="/saco" className="-mr-2 flex min-h-12 items-center gap-2 px-2 text-sm font-medium"
+    <Link href="/saco" className="-mr-2 flex min-h-12 items-center gap-1.5 px-2 text-sm font-medium"
       aria-label={`Saco, ${n} ${n === 1 ? "produto" : "produtos"}`}>
-      Saco
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8"
+        strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false">
+        <path d="M5 8h14l1 13H4L5 8zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" />
+      </svg>
+      {/* Nos ecrãs mais estreitos não cabe: fica só o ícone. */}
+      <span className="max-[22rem]:hidden">Saco</span>
       <span className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs tabular-nums ${n ? "bg-tinta text-papel" : "bg-nevoa text-cinza"}`}>
         {n}
       </span>
