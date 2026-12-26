@@ -2,8 +2,9 @@ import { Catalogo } from "@/componentes/catalogo";
 import { salao } from "@/lib/salao";
 import { listarProdutosLoja } from "@/lib/supabase/publico";
 
-// Atualiza logo que a gestão muda algo e, no máximo, a cada minuto.
-export const revalidate = 60;
+// A gestão manda atualizar logo que muda algo. A hora é só uma rede de
+// segurança, para não gastar as escritas gratuitas do KV da Cloudflare.
+export const revalidate = 3600;
 
 const PASSOS = [
   ["Escolhe", "Junta ao saco os produtos que queres. Vês logo o preço e o que há em stock."],

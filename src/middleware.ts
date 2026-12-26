@@ -9,8 +9,11 @@ const LIVRES = ["/gestao/entrar", "/gestao/recuperar", "/gestao/nova-palavra-pas
  * Renova a sessão da gestão e manda para o login quem não a tem.
  * É só a primeira porta: cada página e cada ação voltam a verificar se a
  * pessoa está em `admins`, e a base de dados verifica outra vez.
+ *
+ * O Next.js 16 chama a isto `proxy.ts`, mas esse corre só em Node, que na
+ * Cloudflare ainda é experimental. `middleware.ts` corre no runtime edge.
  */
-export async function proxy(pedido: NextRequest) {
+export async function middleware(pedido: NextRequest) {
   let resposta = NextResponse.next({ request: pedido });
   const supabase = createServerClient(supabaseUrl, supabaseChave, {
     cookieOptions: opcoesCookies,
