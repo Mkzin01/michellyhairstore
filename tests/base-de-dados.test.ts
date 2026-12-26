@@ -153,6 +153,10 @@ describe.skipIf(!local || !publica || !secreta)("base de dados", () => {
       const { data } = await admin.from("produtos").select("slug").eq("id", a.id).single();
       expect(data!.slug).toBe(a.slug);
     });
+    it("o link fica certo com acentos separados da letra", async () => {
+      const p = await produto({ nome: "Máscara Ação".normalize("NFD"), volume: "300 ml" });
+      expect(p.slug).toBe("mascara-acao-300-ml");
+    });
   });
 
   describe("pedido público", () => {
