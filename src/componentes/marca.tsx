@@ -4,10 +4,10 @@ const FORMATOS = {
 };
 
 /** Logótipo. `claro` põe-no a branco, para fundos escuros. */
-export function Marca({ formato = "horizontal", claro = false }: {
-  formato?: keyof typeof FORMATOS; claro?: boolean;
+export function Marca({ formato = "horizontal", claro = false, className = "" }: {
+  formato?: keyof typeof FORMATOS; claro?: boolean; className?: string;
 }) {
   // SVG pequeno e fixo: o otimizador de imagens não ajudava em nada.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img {...FORMATOS[formato]} alt="Michelly Store" className={claro ? "invert" : undefined} />;
+  return <img {...FORMATOS[formato]} alt="Michelly Store" className={`${claro ? "invert" : ""} ${className}`} />;
 }
