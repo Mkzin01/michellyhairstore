@@ -8,10 +8,10 @@
   // Tem de ter o mesmo nome do Worker.
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "michelly-hair-loja" }],
   "images": { "binding": "IMAGES" },
-  // Os dois id vêm do painel da Cloudflare (ver README). Não são segredos.
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "PREENCHER_ID_DO_KV" }],
+  // Ids da conta Cloudflare do salão. Não são segredos.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "e24c6a5cb50247f0b315d2e7775a9dd6" }],
   "d1_databases": [
-    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "loja-cache", "database_id": "PREENCHER_ID_DO_D1" }
+    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "loja-cache", "database_id": "72f12ebf-e199-4944-89ce-566692484d49" }
   ],
   "observability": { "enabled": true }
 }
