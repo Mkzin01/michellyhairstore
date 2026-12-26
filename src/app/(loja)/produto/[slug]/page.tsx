@@ -5,6 +5,7 @@ import { BotaoAdicionar } from "@/componentes/botao-adicionar";
 import { Estrelas } from "@/componentes/estrelas";
 import { Etiquetas, Preco } from "@/componentes/etiquetas";
 import { Foto } from "@/componentes/foto";
+import { Disponibilidade, Vantagens } from "@/componentes/vantagens";
 import { formatarPreco, paraNumeric } from "@/lib/precos";
 import { nomeCompleto } from "@/lib/produtos";
 import { linkWhatsApp, salao } from "@/lib/salao";
@@ -81,6 +82,7 @@ export default async function PaginaProduto({ params }: Props) {
             </div>
           )}
           <div className="mt-4"><Preco produto={p} grande /></div>
+          <div className="mt-2"><Disponibilidade stock={p.stock} /></div>
           <div className="mt-5">
             {p.stock > 0 ? <BotaoAdicionar produto={p} largo /> : (
               <>
@@ -92,7 +94,7 @@ export default async function PaginaProduto({ params }: Props) {
               </>
             )}
           </div>
-          <p className="mt-3 text-sm text-cinza">Levantamento no salão, na {salao.localidade}.</p>
+          <div className="mt-5"><Vantagens /></div>
           {([["Descrição", p.descricao], ["Indicado para", p.indicado], ["Modo de uso", p.modoUso]] as const)
             .filter(([, texto]) => texto.trim())
             .map(([titulo, texto]) => (
