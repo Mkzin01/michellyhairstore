@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tinta: #111110;
+  --color-papel: #ffffff;
+  --color-nevoa: #f4f4f2;
+  --color-linha: #dcdcd8;
+  --color-cinza: #63635f;
+  --color-erro: #a8201a;
+  --font-sans: var(--font-corpo), ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: var(--font-marca), Georgia, serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-papel text-tinta antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), summary, select { cursor: pointer; }
+  button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+@utility botao {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 border border-tinta bg-tinta px-5 text-center text-sm font-medium text-papel transition-colors hover:bg-tinta/85 disabled:cursor-not-allowed disabled:border-linha disabled:bg-nevoa disabled:text-cinza;
+}
+@utility botao-claro {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 border border-tinta bg-papel px-5 text-center text-sm font-medium text-tinta transition-colors hover:bg-nevoa disabled:cursor-not-allowed disabled:border-linha disabled:text-cinza;
+}
+/* 16px no mínimo: abaixo disso o iPhone faz zoom ao tocar no campo. */
+@utility campo {
+  @apply block min-h-12 w-full border border-cinza/60 bg-papel px-3 py-2.5 text-base text-tinta placeholder:text-cinza aria-invalid:border-erro;
+}
+@utility contentor {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
