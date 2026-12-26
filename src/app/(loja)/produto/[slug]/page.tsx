@@ -73,7 +73,7 @@ export default async function PaginaProduto({ params }: Props) {
         <div>
           <div className="flex flex-wrap gap-1"><Etiquetas produto={p} /></div>
           {p.linha && <p className="mt-3 text-sm text-cinza">{p.linha}</p>}
-          <h1 className="mt-1 font-titulo text-3xl leading-tight sm:text-4xl">{p.nome}</h1>
+          <h1 className="mt-1 font-titulo text-2xl leading-tight sm:text-4xl">{p.nome}</h1>
           <p className="mt-1 text-cinza">{[p.tipo === "Outro" ? "" : p.tipo, p.volume].filter(Boolean).join(", ")}</p>
           {p.avaliacao !== null && (
             <div className="mt-3">
