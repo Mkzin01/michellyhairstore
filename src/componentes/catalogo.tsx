@@ -63,8 +63,8 @@ export function Catalogo({ produtos }: { produtos: ProdutoLoja[] }) {
     <>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_12rem_13rem]" role="search">
         <input type="search" className="campo col-span-2 sm:col-span-1" value={pesquisa}
-          onChange={(e) => mudar("q", e.target.value)} placeholder="Pesquisar produtos"
-          aria-label="Pesquisar produtos" autoComplete="off" enterKeyHint="search" />
+          onChange={(e) => mudar("q", e.target.value)} placeholder="Procurar produto"
+          aria-label="Procurar produto" autoComplete="off" enterKeyHint="search" />
         <select className="campo" value={tipo} onChange={(e) => mudar("tipo", e.target.value)}
           aria-label="Filtrar por tipo">
           <option value="">Todos os tipos</option>

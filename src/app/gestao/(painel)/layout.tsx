@@ -10,7 +10,7 @@ export default async function LayoutPainel({ children }: { children: React.React
     <div className="min-h-dvh pb-24 sm:pb-12">
       <header className="border-b border-linha">
         <div className="contentor flex min-h-14 max-w-4xl items-center gap-4">
-          <p className="font-semibold sm:hidden">Michelly Hair</p>
+          <p className="font-semibold sm:hidden">Michelly Store</p>
           <Navegacao />
           <div className="ml-auto flex items-center text-sm">
             <Link href="/" className="inline-flex min-h-12 items-center px-3 underline-offset-4 hover:underline">Ver loja</Link>

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: descricao,
     alternates: { canonical: `/produto/${p.slug}` },
     openGraph: {
-      type: "website", locale: "pt_PT", siteName: salao.nome,
+      type: "website", locale: "pt_PT", siteName: salao.loja,
       title: nome, description: descricao, url: `/produto/${p.slug}`,
       images: [{ url: p.foto ?? "/partilha.png", alt: nome }],
     },

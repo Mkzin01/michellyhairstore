@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
+import { Jost, Marcellus } from "next/font/google";
 import { salao } from "@/lib/salao";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const marca = Bodoni_Moda({ subsets: ["latin"], variable: "--font-marca", display: "swap" });
-const corpo = Instrument_Sans({ subsets: ["latin"], variable: "--font-corpo", display: "swap" });
+const marca = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-marca", display: "swap" });
+const corpo = Jost({ subsets: ["latin"], variable: "--font-corpo", display: "swap" });
 
-const titulo = `${salao.nome} | Produtos Truss`;
+const titulo = `${salao.loja} | Produtos Truss`;
 const descricao =
   `Escolhe os teus produtos Truss, envia o pedido por WhatsApp e levanta no salão, na ${salao.localidade}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: titulo, template: `%s | ${salao.nome}` },
+  title: { default: titulo, template: `%s | ${salao.loja}` },
   description: descricao,
   openGraph: {
-    type: "website", locale: "pt_PT", siteName: salao.nome,
+    type: "website", locale: "pt_PT", siteName: salao.loja,
     title: titulo, description: descricao,
     images: [{ url: "/partilha.png", width: 1200, height: 630, alt: titulo }],
   },

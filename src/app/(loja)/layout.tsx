@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { BarraSaco, LigacaoSaco } from "@/componentes/ligacao-saco";
 import { Marca } from "@/componentes/marca";
-import { linkWhatsApp, salao } from "@/lib/salao";
+import { linkMapa, linkWhatsApp, salao } from "@/lib/salao";
+
+const LIGACAO = "inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-papel";
 
 export default function LayoutLoja({ children }: { children: React.ReactNode }) {
   return (
@@ -11,37 +13,39 @@ export default function LayoutLoja({ children }: { children: React.ReactNode }) 
       </a>
       <header className="sticky top-0 z-20 border-b border-linha bg-papel">
         <div className="contentor flex h-16 items-center justify-between">
-          <Link href="/" aria-label={`${salao.nome}, página inicial`}><Marca /></Link>
+          <Link href="/" aria-label={`${salao.loja}, página inicial`}><Marca /></Link>
           <LigacaoSaco />
         </div>
       </header>
       <main id="conteudo" className="flex-1">{children}</main>
-      <footer className="mt-20 bg-tinta text-sm text-papel">
-        <div className="contentor grid gap-8 py-12 sm:grid-cols-3">
+      <footer className="mt-20 bg-tinta text-papel">
+        <div className="contentor flex flex-col gap-8 py-12 sm:flex-row sm:gap-16">
+          <Marca formato="completo" claro />
           <div>
-            <Marca />
-            <p className="mt-5 text-papel/75">{salao.localidade}, Portugal</p>
-          </div>
-          <address className="space-y-1 not-italic">
-            {salao.morada && <p>{salao.morada}</p>}
-            {salao.horario && <p>{salao.horario}</p>}
-            <p>
-              <a className="inline-flex min-h-11 items-center underline underline-offset-4" target="_blank" rel="noopener"
-                href={linkWhatsApp("Olá Michelly! Tenho uma dúvida sobre a loja.")}>
-                WhatsApp {salao.whatsappVisivel}
-              </a>
-            </p>
-            {salao.instagram && (
-              <p><a className="inline-flex min-h-11 items-center underline underline-offset-4" href={salao.instagram} target="_blank" rel="noopener">Instagram</a></p>
-            )}
-            {salao.email && <p>{salao.email}</p>}
-          </address>
-          <div className="space-y-1 text-papel/75">
-            {salao.nomeFiscal && <p>{salao.nomeFiscal}</p>}
-            {salao.nif && <p>NIF {salao.nif}</p>}
-            <p><Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/privacidade">Privacidade</Link></p>
-            {salao.livroReclamacoes && (
-              <p><a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
+            <address className="text-papel/80 not-italic">
+              <p>{salao.morada && `${salao.morada}, `}{salao.localidade}</p>
+              {salao.horario && <p className="mt-1">{salao.horario}</p>}
+              {salao.email && <p className="mt-1">{salao.email}</p>}
+            </address>
+            <ul className="mt-1 flex flex-wrap gap-x-5">
+              {salao.morada && <li><a className={LIGACAO} href={linkMapa} target="_blank" rel="noopener">Ver no mapa</a></li>}
+              <li>
+                <a className={LIGACAO} target="_blank" rel="noopener"
+                  href={linkWhatsApp("Olá Michelly! Tenho uma dúvida sobre a loja.")}>WhatsApp</a>
+              </li>
+              {salao.instagram && <li><a className={LIGACAO} href={salao.instagram} target="_blank" rel="noopener">Instagram</a></li>}
+            </ul>
+            <ul className="mt-3 flex flex-wrap gap-x-5">
+              {salao.livroReclamacoes && (
+                <li><a className={LIGACAO} href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></li>
+              )}
+              <li><Link className={LIGACAO} href="/privacidade">Privacidade</Link></li>
+              <li><Link className={LIGACAO} href="/gestao" prefetch={false} rel="nofollow">Área de gestão</Link></li>
+            </ul>
+            {(salao.nomeFiscal || salao.nif) && (
+              <p className="mt-3 text-sm text-papel/80">
+                {[salao.nomeFiscal, salao.nif && `NIF ${salao.nif}`].filter(Boolean).join(", ")}
+              </p>
             )}
           </div>
         </div>
