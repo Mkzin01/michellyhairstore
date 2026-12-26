@@ -94,7 +94,7 @@ export default async function PaginaProduto({ params }: Props) {
               </>
             )}
           </div>
-          <div className="mt-5"><Vantagens /></div>
+          <div className="mt-5"><Vantagens stock={p.stock} /></div>
           {([["Descrição", p.descricao], ["Indicado para", p.indicado], ["Modo de uso", p.modoUso]] as const)
             .filter(([, texto]) => texto.trim())
             .map(([titulo, texto]) => (
