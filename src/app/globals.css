@@ -8,6 +8,7 @@
   --color-cinza: #63635f;
   --color-areia: #ede7e1;
   --color-rosa: #c9ada0;
+  --color-ouro: #c8922e;
   --color-erro: #a8201a;
   --font-sans: var(--font-corpo), ui-sans-serif, system-ui, sans-serif;
   --font-titulo: var(--font-marca), Georgia, serif;
@@ -26,14 +27,27 @@
 }
 
 @utility botao {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 border border-tinta bg-tinta px-5 text-center text-sm font-medium text-papel transition-colors hover:bg-tinta/85 disabled:cursor-not-allowed disabled:border-linha disabled:bg-nevoa disabled:text-cinza;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-tinta bg-tinta px-6 text-center text-sm font-medium text-papel transition active:scale-98 hover:bg-tinta/85 disabled:cursor-not-allowed disabled:border-linha disabled:bg-nevoa disabled:text-cinza;
 }
 @utility botao-claro {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 border border-tinta bg-papel px-5 text-center text-sm font-medium text-tinta transition-colors hover:bg-nevoa disabled:cursor-not-allowed disabled:border-linha disabled:text-cinza;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-tinta bg-papel px-6 text-center text-sm font-medium text-tinta transition active:scale-98 hover:bg-nevoa disabled:cursor-not-allowed disabled:border-linha disabled:text-cinza;
 }
 /* 16px no mínimo: abaixo disso o iPhone faz zoom ao tocar no campo. */
 @utility campo {
-  @apply block min-h-12 w-full border border-cinza/60 bg-papel px-3 py-2.5 text-base text-tinta placeholder:text-cinza aria-invalid:border-erro;
+  @apply block min-h-12 w-full rounded-3xl border border-cinza/50 bg-papel px-5 py-2.5 text-base text-tinta placeholder:text-cinza aria-invalid:border-erro;
+  &:is(select) {
+    @apply appearance-none truncate bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23111110' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 1.1rem center;
+    background-size: 0.75rem;
+  }
+}
+/* Mensagens e avisos dentro da página. */
+@utility nota {
+  @apply rounded-2xl bg-areia p-4;
+}
+@utility nota-erro {
+  @apply rounded-2xl border border-erro/40 bg-erro/5 p-4;
 }
 @utility contentor {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;

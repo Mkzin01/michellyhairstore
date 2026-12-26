@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotaoAdicionar } from "@/componentes/botao-adicionar";
+import { Estrelas } from "@/componentes/estrelas";
 import { Etiquetas, Preco } from "@/componentes/etiquetas";
 import { Foto } from "@/componentes/foto";
 import { formatarPreco, paraNumeric } from "@/lib/precos";
@@ -65,7 +66,7 @@ export default async function PaginaProduto({ params }: Props) {
         ← Todos os produtos
       </Link>
       <div className="grid gap-6 sm:mt-2 md:grid-cols-2 md:gap-12">
-        <div className="relative aspect-square overflow-hidden bg-nevoa md:sticky md:top-24 md:self-start">
+        <div className="relative aspect-square overflow-hidden rounded-3xl bg-nevoa md:sticky md:top-24 md:self-start">
           <Foto src={p.foto} alt={nome} prioridade inteira sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
         <div>
@@ -73,6 +74,12 @@ export default async function PaginaProduto({ params }: Props) {
           {p.linha && <p className="mt-3 text-sm text-cinza">{p.linha}</p>}
           <h1 className="mt-1 font-titulo text-3xl leading-tight sm:text-4xl">{p.nome}</h1>
           <p className="mt-1 text-cinza">{[p.tipo === "Outro" ? "" : p.tipo, p.volume].filter(Boolean).join(", ")}</p>
+          {p.avaliacao !== null && (
+            <div className="mt-3">
+              <Estrelas nota={p.avaliacao} grande />
+              <p className="mt-1 text-sm text-cinza">Nota dada pelo salão, com base na opinião das clientes.</p>
+            </div>
+          )}
           <div className="mt-4"><Preco produto={p} grande /></div>
           <div className="mt-5">
             {p.stock > 0 ? <BotaoAdicionar produto={p} largo /> : (

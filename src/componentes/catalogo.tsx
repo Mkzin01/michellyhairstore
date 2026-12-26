@@ -5,6 +5,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { ordenar, TIPOS, type Ordem, type ProdutoLoja } from "@/lib/produtos";
 import { corresponde } from "@/lib/texto";
 import { BotaoAdicionar } from "./botao-adicionar";
+import { Estrelas } from "./estrelas";
 import { Etiquetas, Preco } from "./etiquetas";
 import { Foto } from "./foto";
 
@@ -91,18 +92,19 @@ export function Catalogo({ produtos }: { produtos: ProdutoLoja[] }) {
           {visiveis.map((p, i) => (
             <li key={p.id} className="flex flex-col">
               <Link href={`/produto/${p.slug}`} className="group flex flex-1 flex-col">
-                <span className="relative block aspect-[4/5] overflow-hidden bg-nevoa">
-                  <span className={p.stock === 0 ? "opacity-50" : undefined}>
+                <span className="relative block aspect-[4/5] overflow-hidden rounded-3xl bg-nevoa">
+                  <span className={`absolute inset-0 transition-transform duration-500 group-hover:scale-104 ${p.stock === 0 ? "opacity-50" : ""}`}>
                     <Foto src={p.foto} alt="" prioridade={i < 2}
                       sizes="(min-width: 1152px) 270px, (min-width: 1024px) 25vw, 50vw" />
                   </span>
-                  <span className="absolute top-2 left-2 flex flex-wrap gap-1"><Etiquetas produto={p} /></span>
+                  <span className="absolute top-3 left-3 flex flex-wrap gap-1"><Etiquetas produto={p} /></span>
                 </span>
                 {p.linha && <span className="mt-3 text-xs text-cinza">{p.linha}</span>}
                 <span className={`${p.linha ? "mt-0.5" : "mt-3"} text-sm leading-snug font-medium underline-offset-4 group-hover:underline sm:text-base`}>
                   {p.nome}
                 </span>
                 {p.volume && <span className="mt-0.5 text-sm text-cinza">{p.volume}</span>}
+                {p.avaliacao !== null && <span className="mt-1.5"><Estrelas nota={p.avaliacao} /></span>}
               </Link>
               <div className="mt-2 mb-3"><Preco produto={p} /></div>
               {p.stock > 0

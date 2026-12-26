@@ -13,7 +13,7 @@ export function BotaoAdicionar({ produto, largo = false }: { produto: ProdutoLoj
         aria-label={`${cheio ? "Máximo no saco" : "Adicionar"}: ${nomeCompleto(produto)}`}>
         {cheio ? "Máximo no saco" : largo ? "Adicionar ao saco" : "Adicionar"}
         {noSaco > 0 && !cheio && (
-          <span className="bg-papel px-1.5 text-xs leading-5 text-tinta tabular-nums" aria-hidden>{noSaco}</span>
+          <span className="rounded-full bg-papel px-2 text-xs leading-5 text-tinta tabular-nums" aria-hidden>{noSaco}</span>
         )}
       </button>
       <span className="sr-only" role="status">

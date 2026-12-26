@@ -34,7 +34,7 @@ export function FormularioRecuperar() {
   if (estado.mensagem) {
     return (
       <>
-        <p role="status" className="border-l-4 border-tinta bg-nevoa p-4">{estado.mensagem}</p>
+        <p role="status" className="nota">{estado.mensagem}</p>
         <Link href="/gestao/entrar" className={ligacao}>Voltar ao início de sessão</Link>
       </>
     );

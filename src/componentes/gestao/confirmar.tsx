@@ -14,7 +14,7 @@ export function BotaoConfirmar({ className, children, titulo, texto, confirmar, 
   return (
     <>
       <button type="button" className={className} onClick={() => janela.current?.showModal()}>{children}</button>
-      <dialog ref={janela} className="m-auto w-[calc(100%-2rem)] max-w-sm bg-papel p-6 text-left text-tinta backdrop:bg-tinta/50">
+      <dialog ref={janela} className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl bg-papel p-6 text-left text-tinta backdrop:bg-tinta/50">
         <h2 className="text-lg font-semibold">{titulo}</h2>
         <p className="mt-2 text-cinza">{texto}</p>
         <div className="mt-6 grid grid-cols-2 gap-2">

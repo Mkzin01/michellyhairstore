@@ -53,12 +53,12 @@ export function Saco() {
       <h1 className="font-titulo text-3xl sm:text-4xl">O teu saco</h1>
       <div aria-live="polite">
         {avisos.length > 0 && (
-          <ul className="mt-5 space-y-1 border-l-4 border-tinta bg-nevoa p-4 text-sm">
+          <ul className="mt-5 nota space-y-1 text-sm">
             {avisos.map((a) => <li key={a}>{a}</li>)}
           </ul>
         )}
         {verificacao === "falhou" && itens.length > 0 && (
-          <p className="mt-5 border-l-4 border-erro bg-nevoa p-4 text-sm">
+          <p className="nota-erro mt-5 text-sm">
             Não conseguimos confirmar os preços e o stock agora. Podes enviar na mesma: a Michelly confirma contigo.
           </p>
         )}
@@ -126,7 +126,7 @@ function Formulario({ itens, bloqueado, aoEnviar }: {
           const completo = nomeCompleto(i);
           return (
             <li key={i.id} className="flex gap-4 border-b border-linha py-4">
-              <Link href={`/produto/${i.slug}`} className="relative block h-25 w-20 shrink-0 overflow-hidden bg-nevoa" aria-label={completo}>
+              <Link href={`/produto/${i.slug}`} className="relative block h-25 w-20 shrink-0 overflow-hidden rounded-2xl bg-nevoa" aria-label={completo}>
                 <Foto src={i.foto} alt="" sizes="80px" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col">
@@ -140,7 +140,7 @@ function Formulario({ itens, bloqueado, aoEnviar }: {
                   <p className="shrink-0 font-semibold tabular-nums">{formatarPreco(i.preco * i.quantidade)}</p>
                 </div>
                 <div className="mt-auto flex items-center justify-between pt-3">
-                  <div className="flex items-center border border-tinta">
+                  <div className="flex items-center overflow-hidden rounded-full border border-tinta">
                     <button type="button" className="grid size-11 place-items-center text-xl hover:bg-nevoa disabled:text-cinza/50"
                       disabled={i.quantidade <= 1} onClick={() => mudarQuantidade(i.id, i.quantidade - 1)}
                       aria-label={`Menos um: ${completo}`}>−</button>
@@ -202,7 +202,7 @@ function FaltaEnviar({ pedido }: { pedido: PedidoAberto }) {
       <p className="mt-2 text-cinza">{RESERVA}</p>
       <div aria-live="polite">
         {pedido.registo === "falhou" && pedido.motivo && (
-          <p className="mt-5 border-l-4 border-tinta bg-nevoa p-4 text-sm">
+          <p className="nota mt-5 text-sm">
             {pedido.motivo} Podes enviar a mensagem na mesma e combinar com a Michelly.
           </p>
         )}

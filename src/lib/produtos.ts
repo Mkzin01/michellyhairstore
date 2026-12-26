@@ -25,12 +25,13 @@ export type LinhaProduto = {
   modo_uso: string;
   foto: string | null;
   destaque: boolean;
+  avaliacao: number | null;
   ativo: boolean;
   criado: string;
 };
 
 export const CAMPOS_CARTAO =
-  "id, slug, nome, linha, tipo, volume, preco, preco_promo, stock, minimo, foto, destaque, indicado";
+  "id, slug, nome, linha, tipo, volume, preco, preco_promo, stock, minimo, foto, destaque, indicado, avaliacao";
 
 /** O que a loja mostra num cartão. Preços em cêntimos. */
 export type ProdutoLoja = {
@@ -49,7 +50,12 @@ export type ProdutoLoja = {
   foto: string | null;
   destaque: boolean;
   indicado: string;
+  /** De 1 a 5, de meia em meia. `null` sem avaliação. */
+  avaliacao: number | null;
 };
+
+/** Notas que a gestão pode escolher. */
+export const NOTAS = [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1];
 
 export function urlFoto(supabaseUrl: string, foto: string | null) {
   return foto ? `${supabaseUrl}/storage/v1/object/public/produtos/${foto}` : null;
@@ -57,7 +63,7 @@ export function urlFoto(supabaseUrl: string, foto: string | null) {
 
 export function paraLoja(
   p: Pick<LinhaProduto, "id" | "slug" | "nome" | "linha" | "tipo" | "volume" | "preco"
-    | "preco_promo" | "stock" | "minimo" | "foto" | "destaque" | "indicado">,
+    | "preco_promo" | "stock" | "minimo" | "foto" | "destaque" | "indicado" | "avaliacao">,
   supabaseUrl: string,
 ): ProdutoLoja {
   const normal = paraCentimos(p.preco ?? 0);
@@ -66,7 +72,7 @@ export function paraLoja(
     preco: p.preco_promo === null ? normal : paraCentimos(p.preco_promo),
     precoAntigo: p.preco_promo === null ? null : normal,
     stock: p.stock, minimo: p.minimo, foto: urlFoto(supabaseUrl, p.foto),
-    destaque: p.destaque, indicado: p.indicado,
+    destaque: p.destaque, indicado: p.indicado, avaliacao: p.avaliacao,
   };
 }
 

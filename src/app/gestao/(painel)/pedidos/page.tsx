@@ -58,16 +58,16 @@ export default async function Pedidos({ searchParams }: PageProps<"/gestao/pedid
           const total = paraCentimos(p.total);
           const mensagem = p.total_mensagem === null ? total : paraCentimos(p.total_mensagem);
           return (
-            <li key={p.id} className="border border-linha p-4">
+            <li key={p.id} className="rounded-3xl border border-linha p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="font-semibold tabular-nums">{p.codigo}</h2>
                   <p className="text-sm text-cinza">{data.format(new Date(p.criado))}</p>
                 </div>
-                <span className={`px-2 py-1 text-xs leading-none font-medium ${CORES[p.estado]}`}>{ESTADOS[p.estado]}</span>
+                <span className={`rounded-full px-2.5 py-1.5 text-xs leading-none font-medium ${CORES[p.estado]}`}>{ESTADOS[p.estado]}</span>
               </div>
               <p className="mt-3 text-lg break-words">{p.cliente}</p>
-              {p.nota && <p className="mt-2 bg-nevoa p-3 text-sm break-words whitespace-pre-line">{p.nota}</p>}
+              {p.nota && <p className="mt-2 rounded-2xl bg-nevoa p-3 text-sm break-words whitespace-pre-line">{p.nota}</p>}
               <ul className="mt-3 space-y-1 text-sm">
                 {p.itens.map((i) => (
                   <li key={i.produto_id} className="flex justify-between gap-3">

@@ -145,6 +145,17 @@ describe.skipIf(!local || !publica || !secreta)("base de dados", () => {
       await expect(produto({ preco_promo: "29.90" })).rejects.toBeTruthy();
       await expect(produto({ preco: null, ativo: false })).resolves.toBeTruthy();
     });
+    it("a avaliação vai de 1 a 5, de meia em meia, e só os admins a mudam", async () => {
+      const p = await produto({ avaliacao: 4.5 });
+      expect(p.avaliacao).toBe(4.5);
+      for (const avaliacao of [0.5, 5.5, 4.3]) {
+        expect((await admin.from("produtos").update({ avaliacao }).eq("id", p.id)).error).not.toBeNull();
+      }
+      await intruso.from("produtos").update({ avaliacao: 1 }).eq("id", p.id);
+      expect((await anonimo().from("produtos").update({ avaliacao: 1 }).eq("id", p.id)).error).not.toBeNull();
+      const { data } = await admin.from("produtos").select("avaliacao").eq("id", p.id).single();
+      expect(data!.avaliacao).toBe(4.5);
+    });
     it("cria links únicos, sem acentos e estáveis", async () => {
       const a = await produto();
       const b = await produto();

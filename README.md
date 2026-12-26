@@ -91,6 +91,8 @@ Alterações à base de dados são sempre um ficheiro novo em `supabase/migratio
 - **Pedidos públicos:** entram por `criar_pedido`, que usa os preços da base de
   dados. Limites: 30 produtos por pedido, 10 unidades de cada, 8 pedidos por 10
   minutos da mesma origem e 100 por hora no total.
+- **Avaliações:** cada produto pode ter uma nota de 1 a 5, escolhida na gestão a partir da
+  opinião real das clientes. A página do produto diz que a nota é dada pelo salão.
 - **Preços:** `numeric` na base de dados e cêntimos inteiros no código.
 - **Atualização da loja:** é imediata quando a mudança é feita na gestão. Se mexeres
   diretamente no Supabase, pode demorar até uma hora.

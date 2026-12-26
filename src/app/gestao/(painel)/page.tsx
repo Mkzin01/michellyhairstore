@@ -24,7 +24,7 @@ export default async function Resumo() {
     <>
       <h1 className="text-2xl font-semibold">Resumo</h1>
       <Link href="/gestao/pedidos?estado=pendente"
-        className={`mt-5 flex items-end justify-between p-5 ${pendentes ? "bg-tinta text-papel" : "border border-linha"}`}>
+        className={`mt-5 flex items-end justify-between rounded-3xl p-5 ${pendentes ? "bg-tinta text-papel" : "border border-linha"}`}>
         <span className="font-medium">Pedidos por confirmar</span>
         <span className="text-5xl leading-none font-semibold tabular-nums">{pendentes}</span>
       </Link>
